@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: clustermind-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////app/database/sqlite.db
+      - key: ALLOWED_ORIGINS
+        value: "*"          # deploy korar por eta apnar Vercel URL diye replace korun
+    # NOTE: Render's Free plan does not support persistent disks, so the
+    # "disk:" block that used to be here was silently ignored -- /app/database
+    # never got created, which is why sqlite couldn't open its file. The
+    # Dockerfile now creates that folder itself, so the app boots fine on
+    # Free, but the .db file is wiped on every redeploy/restart (Free web
+    # services have no persistent local filesystem). If you need the data to
+    # survive restarts, upgrade this service to the Starter plan (or any paid
+    # plan) and add back:
+    #   disk:
+    #     name: clustermind-db
+    #     mountPath: /app/database
+    #     sizeGB: 1

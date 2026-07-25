@@ -1,0 +1,25 @@
+# --- Python / backend ---
+backend/venv/
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- Node / frontend ---
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# --- Env files (keep the .example ones, ignore real secrets) ---
+.env
+frontend/.env.local
+frontend/.env.production
+
+# --- OS / editor ---
+.DS_Store
+*.log
+
+# Note: frontend/.env and backend database/sqlite.db are intentionally
+# NOT ignored here since this project ships with working local defaults
+# and seed data. Feel free to add them above if you'd rather keep them
+# out of version control.
